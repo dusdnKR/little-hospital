@@ -33,15 +33,44 @@ The doctor gathers evidence through questions to the patient agent and requests 
 
 After each training encounter, the doctor reflects on the visit and stores reusable lessons in an external notebook. Symptom-based retrieval supplies advice on what to ask or examine; diagnosis-based retrieval supplies relevant diagnostic notes when enabled. Model weights remain fixed, and evaluation uses a frozen notebook.
 
-| Component | Function |
-|:---:|---|
-| Clinical environment | Releases only requested history and examination records within an action budget. |
-| Doctor | Qwen3.5 2B, 4B, or 9B collects evidence, reasons over received images, and selects an answer. |
-| Patient / examination router | 4B selects available history; 9B selects available examinations without interpreting their images. |
-| `self` | Writes information-gathering lessons without an answer sheet. |
-| `key` | Writes collection and diagnosis lessons after receiving the answer sheet; recalls collection lessons only. |
-| `key_dx` | Adds diagnosis-note retrieval by all five candidate disease names. |
-| Evaluation | Freezes memory, checks information boundaries, and replays recorded calls to audit each run. |
+<table width="100%">
+<thead>
+<tr>
+<th align="center">Component</th>
+<th width="10000">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">Clinical&nbsp;environment</td>
+<td>Releases only requested history and examination records within an action budget.</td>
+</tr>
+<tr>
+<td align="center">Doctor</td>
+<td>Qwen3.5 2B, 4B, or 9B collects evidence, reasons over received images, and selects an answer.</td>
+</tr>
+<tr>
+<td align="center">Patient / examination router</td>
+<td>4B selects available history; 9B selects available examinations without interpreting their images.</td>
+</tr>
+<tr>
+<td align="center"><code>self</code></td>
+<td>Writes information-gathering lessons without an answer sheet.</td>
+</tr>
+<tr>
+<td align="center"><code>key</code></td>
+<td>Writes collection and diagnosis lessons after receiving the answer sheet; recalls collection lessons only.</td>
+</tr>
+<tr>
+<td align="center"><code>key_dx</code></td>
+<td>Adds diagnosis-note retrieval by all five candidate disease names.</td>
+</tr>
+<tr>
+<td align="center">Evaluation</td>
+<td>Freezes memory, checks information boundaries, and replays recorded calls to audit each run.</td>
+</tr>
+</tbody>
+</table>
 
 ## Repository layout
 
@@ -146,11 +175,28 @@ The report writes `results/summary.json` from completed audited runs. A paired c
 
 ## Related work
 
-| | |
-|---|---|
-| **Related benchmark** | S. Schmidgall et al., "AgentClinic: a multimodal benchmark for tool-using clinical AI agents," *npj Digital Medicine*, 2026. ([Code](https://github.com/SamuelSchmidgall/AgentClinic)) — studies diagnosis through sequential patient interaction and examination requests. |
-| **Related method** | M. Almansoori, K. Kumar, and H. Cholakkal, "Self-Evolving Multi-Agent Simulations for Realistic Clinical Interactions," *MICCAI*, 2025. ([Code](https://github.com/MAXNORM8650/MedAgentSim)) — explores experience reuse in simulated clinical interactions. |
-| **Dataset** | Y. Zuo et al., "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding," *ICML*, 2025. ([Code](https://github.com/TsinghuaC3I/MedXpertQA)) — provides the source questions, answer options, and medical images. |
+<table width="100%">
+<thead>
+<tr>
+<th></th>
+<th width="10000"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Related&nbsp;benchmark</strong></td>
+<td>S. Schmidgall et al., "AgentClinic: a multimodal benchmark for tool-using clinical AI agents," <em>npj Digital Medicine</em>, 2026. (<a href="https://github.com/SamuelSchmidgall/AgentClinic">Code</a>) — studies diagnosis through sequential patient interaction and examination requests.</td>
+</tr>
+<tr>
+<td><strong>Related&nbsp;method</strong></td>
+<td>M. Almansoori, K. Kumar, and H. Cholakkal, "Self-Evolving Multi-Agent Simulations for Realistic Clinical Interactions," <em>MICCAI</em>, 2025. (<a href="https://github.com/MAXNORM8650/MedAgentSim">Code</a>) — explores experience reuse in simulated clinical interactions.</td>
+</tr>
+<tr>
+<td><strong>Dataset</strong></td>
+<td>Y. Zuo et al., "MedXpertQA: Benchmarking Expert-Level Medical Reasoning and Understanding," <em>ICML</em>, 2025. (<a href="https://github.com/TsinghuaC3I/MedXpertQA">Code</a>) — provides the source questions, answer options, and medical images.</td>
+</tr>
+</tbody>
+</table>
 
 ## Acknowledgment
 
